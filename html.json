@@ -1,0 +1,56 @@
+aventura/
+├── index.html
+├── style.css
+└── script.js
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+        <title>Aventura</title>
+            <link rel="stylesheet" href="style.css">
+            </head>
+            <body>
+
+                <div class="passo ativo" id="passo-1">
+                        <h2>Passo 1</h2>
+                                <button class="btn-proximo" data-proximo="2">Avançar</button>
+                                    </div>
+
+                                        <div class="passo" id="passo-2">
+                                                <h2>Passo 2</h2>
+                                                        <button class="btn-voltar" data-voltar="1">Voltar</button>
+                                                            </div>
+
+                                                                <script src="script.js"></script>
+                                                                </body>
+                                                                </html>
+
+                                                                .passo {
+                                                                        display: none;
+                                                                        }
+
+                                                                        .ativo {
+                                                                            display: block;
+                                                                            }
+
+                                                                            const btnProximo = document.querySelectorAll(".btn-proximo");
+                                                                            const btnVoltar = document.querySelectorAll(".btn-voltar");
+
+                                                                            btnProximo.forEach(botao => {
+                                                                                botao.addEventListener("click", () => {
+                                                                                        document.querySelector(".ativo").classList.remove("ativo");
+
+                                                                                                const proximoPasso = "passo-" + botao.getAttribute("data-proximo");
+                                                                                                        document.getElementById(proximoPasso).classList.add("ativo");
+                                                                                                            });
+                                                                                                            });
+
+                                                                                                            btnVoltar.forEach(botao => {
+                                                                                                                botao.addEventListener("click", () => {
+                                                                                                                        document.querySelector(".ativo").classList.remove("ativo");
+
+                                                                                                                                const passoAnterior = "passo-" + botao.getAttribute("data-voltar");
+                                                                                                                                        document.getElementById(passoAnterior).classList.add("ativo");
+                                                                                                                                            });
+                                                                                                                                            });
